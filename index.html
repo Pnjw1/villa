@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa Cibodas Lembang - Private Family Sanctuary</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sage': '#8DA399',
+                        'sage-light': '#A8BDB5',
+                        'sage-dark': '#6E8279',
+                        'beige': '#F5F5DC',
+                        'beige-light': '#FAFAF0',
+                        'wood': '#4A3B32',
+                        'wood-light': '#6B554A',
+                    },
+                    fontFamily: {
+                        'heading': ['Playfair Display', 'serif'],
+                        'body': ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('image/bumi harian logo.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .gallery-img {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            background-color: #8DA399;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #6E8279;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(141, 163, 153, 0.4);
+        }
+
+        .section-padding {
+            padding: 5rem 1rem;
+        }
+
+        .amenity-card {
+            transition: all 0.3s ease;
+        }
+
+        .amenity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(74, 59, 50, 0.15);
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            transform: scale(1.2);
+        }
+
+        /* Form Styles */
+        .form-input {
+            border: 2px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #8DA399;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(141, 163, 153, 0.2);
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F5F5DC;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #8DA399;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6E8279;
+        }
+    </style>
+</head>
+
+<body class="bg-beige-light text-wood font-body">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <i class="fas fa-home text-sage text-2xl mr-2"></i>
+                    <span class="font-heading text-xl font-semibold text-wood">Bumi Harian</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-wood hover:text-sage transition">About</a>
+                    <a href="#accommodation" class="text-wood hover:text-sage transition">Rooms</a>
+                    <a href="#amenities" class="text-wood hover:text-sage transition">Amenities</a>
+                    <a href="#gallery" class="text-wood hover:text-sage transition">Gallery</a>
+                    <a href="#booking" class="text-wood hover:text-sage transition">Book Now</a>
+                </div>
+                <a href="#booking" class="btn-primary text-white px-5 py-2 rounded-full font-medium">
+                    Reserve
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center text-white relative">
+        <div class="text-center px-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-heading font-bold mb-6 leading-tight animate-fade-in">
+                Escape to Serenity in Cibodas, Lembang
+            </h1>
+            <p class="text-lg md:text-xl lg:text-2xl font-light mb-10 opacity-90 max-w-2xl mx-auto">
+                A private sanctuary with premium amenities for your perfect family gathering.
+            </p>
+            <a href="#booking"
+                class="btn-primary inline-block text-white px-10 py-4 rounded-full text-lg font-semibold shadow-lg">
+                Book Your Stay
+            </a>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white text-3xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-sage font-semibold uppercase tracking-widest text-sm">Welcome to Paradise</span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-wood mt-3 mb-6">
+                        Experience Cool Mountain Air & Pine Forest Views
+                    </h2>
+                    <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                        Nestled in the heart of Cibodas, Lembang, our villa offers a refreshing escape from the city
+                        heat.
+                        Surrounded by majestic pine forests and rolling hills, you'll wake up to crisp, cool mountain
+                        air
+                        and breathtaking views that soothe the soul.
+                    </p>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Whether you're seeking a peaceful family retreat or a gathering with friends, our private
+                        sanctuary
+                        provides the perfect backdrop for creating unforgettable memories together.
+                    </p>
+                </div>
+                <div class="relative">
+                    <img src="image/bumi harian logo.jpeg" alt="Villa exterior with mountain view"
+                        class="rounded-2xl shadow-2xl w-full object-cover h-96">
+                    <div class="absolute -bottom-6 -left-6 bg-sage text-white p-6 rounded-xl shadow-xl">
+                        <p class="text-3xl font-heading font-bold">1,300m</p>
+                        <p class="text-sm">Above Sea Level</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodation Highlights -->
+    <section id="accommodation" class="section-padding bg-beige">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-sage font-semibold uppercase tracking-widest text-sm">Comfortable Spaces</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-wood mt-3">
+                    Your Home Away From Home
+                </h2>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12">
+                <div class="grid md:grid-cols-3 gap-8 mb-10">
+                    <!-- Bedrooms -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-bed text-sage text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-heading font-bold text-wood">3 Bedrooms</h3>
+                        <p class="text-gray-600 mt-2">Spacious rooms with premium bedding</p>
+                    </div>
+
+                    <!-- Bathrooms -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-bath text-sage text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-heading font-bold text-wood">2 Bathrooms</h3>
+                        <p class="text-gray-600 mt-2">Modern fixtures with hot water</p>
+                    </div>
+
+                    <!-- Capacity -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-sage text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-heading font-bold text-wood">Up to 16 Guests</h3>
+                        <p class="text-gray-600 mt-2">Perfect for large families</p>
+                    </div>
+                </div>
+
+                <!-- Bed Configuration Highlight -->
+                <div class="bg-gradient-to-r from-sage to-sage-dark rounded-2xl p-8 text-center">
+                    <h3 class="text-white text-2xl md:text-3xl font-heading font-bold mb-4">
+                        <i class="fas fa-star text-yellow-300 mr-2"></i>
+                        Generous Bed Configuration
+                    </h3>
+                    <p class="text-white/90 text-lg mb-6">Designed for big groups - no one gets left out!</p>
+                    <div class="flex flex-wrap justify-center gap-6 text-white">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-bed"></i>
+                            <span class="font-semibold">6 Queen Size Beds</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-bed"></i>
+                            <span class="font-semibold">+ 4 Single Beds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="section-padding bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-sage font-semibold uppercase tracking-widest text-sm">Luxury Amenities</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-wood mt-3">
+                    Everything You Need
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- WiFi -->
+                <div class="amenity-card bg-beige-light rounded-2xl p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-wifi text-sage text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-wood">High-Speed WiFi</h3>
+                </div>
+
+                <!-- Netflix -->
+                <div class="amenity-card bg-beige-light rounded-2xl p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tv text-sage text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-wood">Netflix</h3>
+                </div>
+
+                <!-- Kitchen -->
+                <div class="amenity-card bg-beige-light rounded-2xl p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-utensils text-sage text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-wood">Full Kitchen</h3>
+                </div>
+
+                <!-- BBQ Area -->
+                <div class="amenity-card bg-beige-light rounded-2xl p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-fire text-sage text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-wood">BBQ Area</h3>
+                </div>
+
+                <!-- Mushola -->
+                <div class="amenity-card bg-beige-light rounded-2xl p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mosque text-sage text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-wood">Mushola</h3>
+                </div>
+
+                <!-- Water Heater -->
+                <div class="amenity-card bg-beige-light rounded-2xl p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-hot-tub text-sage text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-wood">Water Heater</h3>
+                </div>
+
+                <!-- Water Supply -->
+                <div class="amenity-card bg-beige-light rounded-2xl p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tint text-sage text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-wood">2 Gallons Water</h3>
+                </div>
+
+                <!-- Parking -->
+                <div class="amenity-card bg-beige-light rounded-2xl p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-parking text-sage text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-wood">Free Parking</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" class="section-padding bg-beige">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-sage font-semibold uppercase tracking-widest text-sm">Visual Tour</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-wood mt-3">
+                    Our Gallery
+                </h2>
+            </div>
+
+            <!-- Masonry Layout -->
+            <div class="columns-2 md:columns-3 gap-4 space-y-4">
+                <img src="image/Syahdu.jpg" alt="Villa exterior"
+                    class="gallery-img w-full rounded-xl cursor-pointer hover:scale-105 transition duration-300 shadow-lg"
+                    onclick="openLightbox(this)">
+
+                <img src="image/Syahdu (1).jpg" alt="Living room"
+                    class="gallery-img w-full rounded-xl cursor-pointer hover:scale-105 transition duration-300 shadow-lg"
+                    onclick="openLightbox(this)">
+
+                <img src="image/bumi 1.jpg" alt="Bedroom"
+                    class="gallery-img w-full rounded-xl cursor-pointer hover:scale-105 transition duration-300 shadow-lg"
+                    onclick="openLightbox(this)">
+
+                <img src="image/bumi 2.jpg" alt="Kitchen"
+                    class="gallery-img w-full rounded-xl cursor-pointer hover:scale-105 transition duration-300 shadow-lg"
+                    onclick="openLightbox(this)">
+
+                <img src="image/bumi 3.jpg" alt="Bathroom"
+                    class="gallery-img w-full rounded-xl cursor-pointer hover:scale-105 transition duration-300 shadow-lg"
+                    onclick="openLightbox(this)">
+
+                <img src="image/bumi 4.jpeg" alt="Balcony view"
+                    class="gallery-img w-full rounded-xl cursor-pointer hover:scale-105 transition duration-300 shadow-lg"
+                    onclick="openLightbox(this)">
+
+                <img src="image/bumi 5.jpeg" alt="Garden"
+                    class="gallery-img w-full rounded-xl cursor-pointer hover:scale-105 transition duration-300 shadow-lg"
+                    onclick="openLightbox(this)">
+
+                <img src="image/bumi 6.jpeg" alt="Dining area"
+                    class="gallery-img w-full rounded-xl cursor-pointer hover:scale-105 transition duration-300 shadow-lg"
+                    onclick="openLightbox(this)">
+
+                <img src="image/Syahdu.jpg" alt="Villa exterior duplicate"
+                    class="gallery-img w-full rounded-xl cursor-pointer hover:scale-105 transition duration-300 shadow-lg"
+                    onclick="openLightbox(this)">
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <i class="fas fa-times lightbox-close"></i>
+        <img id="lightbox-img" src="" alt="Full screen image">
+    </div>
+
+    <!-- Booking Section -->
+    <section id="booking" class="section-padding bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-sage font-semibold uppercase tracking-widest text-sm">Reserve Now</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-wood mt-3">
+                    Book Your Stay
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">
+                    Fill in the form below and we'll check availability for you
+                </p>
+            </div>
+
+            <div class="bg-beige-light rounded-3xl shadow-2xl p-8 md:p-12">
+                <form id="booking-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Check-in Date -->
+                        <div>
+                            <label class="block text-wood font-semibold mb-2">
+                                <i class="fas fa-calendar-check text-sage mr-2"></i>
+                                Check-in Date
+                            </label>
+                            <input type="date" id="checkin" name="checkin" required
+                                class="form-input w-full px-4 py-3 rounded-lg">
+                        </div>
+
+                        <!-- Check-out Date -->
+                        <div>
+                            <label class="block text-wood font-semibold mb-2">
+                                <i class="fas fa-calendar-times text-sage mr-2"></i>
+                                Check-out Date
+                            </label>
+                            <input type="date" id="checkout" name="checkout" required
+                                class="form-input w-full px-4 py-3 rounded-lg">
+                        </div>
+                    </div>
+
+                    <!-- Number of Guests -->
+                    <div>
+                        <label class="block text-wood font-semibold mb-2">
+                            <i class="fas fa-user-friends text-sage mr-2"></i>
+                            Number of Guests
+                        </label>
+                        <select id="guests" name="guests" required
+                            class="form-input w-full px-4 py-3 rounded-lg bg-white">
+                            <option value="">Select number of guests</option>
+                            <option value="1-4">1-4 Guests</option>
+                            <option value="5-8">5-8 Guests</option>
+                            <option value="9-12">9-12 Guests</option>
+                            <option value="13-16">13-16 Guests</option>
+                        </select>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div>
+                        <label class="block text-wood font-semibold mb-2">
+                            <i class="fas fa-user text-sage mr-2"></i>
+                            Full Name
+                        </label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required
+                            class="form-input w-full px-4 py-3 rounded-lg">
+                    </div>
+
+                    <!-- WhatsApp Number -->
+                    <div>
+                        <label class="block text-wood font-semibold mb-2">
+                            <i class="fab fa-whatsapp text-sage mr-2"></i>
+                            WhatsApp Number
+                        </label>
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="+62 81910160707" required
+                            class="form-input w-full px-4 py-3 rounded-lg">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                        class="btn-primary w-full text-white py-4 rounded-xl text-lg font-semibold mt-8">
+                        <i class="fas fa-search mr-2"></i>
+                        Check Availability
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-wood text-white py-16">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="font-heading text-2xl font-bold mb-6">Contact Us</h3>
+                    <div class="space-y-4">
+                        <p class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-sage mt-1 mr-3"></i>
+                            <span>Jl. Cibodas Raya, Lembang,<br>Bandung Barat, Jawa Barat</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone text-sage mr-3"></i>
+                            <span>+62 81910160707</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope text-sage mr-3"></i>
+                            <span>Bumiharian@gmail.com</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-heading text-2xl font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="hover:text-sage transition">About Us</a></li>
+                        <li><a href="#accommodation" class="hover:text-sage transition">Accommodation</a></li>
+                        <li><a href="#amenities" class="hover:text-sage transition">Amenities</a></li>
+                        <li><a href="#gallery" class="hover:text-sage transition">Gallery</a></li>
+                        <li><a href="#booking" class="hover:text-sage transition">Book Now</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h3 class="font-heading text-2xl font-bold mb-6">Follow Us</h3>
+                    <p class="mb-4 text-white/80">Stay connected with us on social media</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/bumiharian?igsh=N2QxdnVlOGU1bHNz" target="_blank"
+                            class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-sage transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#"
+                            class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-sage transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="https://wa.me/6281910160707" target="_blank"
+                            class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-sage transition">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@bumiharian?_r=1&_t=ZS-94ByeL8WwLf" target="_blank"
+                            class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-sage transition">
+                            <i class="fab fa-tiktok text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-white/20 mt-12 pt-8 text-center">
+                <p class="text-white/60">
+                    &copy; 2025 Villa Bumi Harian. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Lightbox -->
+    <script>
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(imageElement) {
+            const src = imageElement.src;
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        }
+
+        // Close lightbox on escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Form submission handler
+        document.getElementById('booking-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form values
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const guests = document.getElementById('guests').value;
+            const fullname = document.getElementById('fullname').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+
+            // Validate dates
+            if (new Date(checkin) >= new Date(checkout)) {
+                alert('Check-out date must be after check-in date!');
+                return;
+            }
+
+            // Create WhatsApp message
+            const message = `Hello! I'd like to book a stay at Villa Cibodas.\n\n` +
+                `Check-in: ${checkin}\n` +
+                `Check-out: ${checkout}\n` +
+                `Guests: ${guests}\n` +
+                `Name: ${fullname}\n` +
+                `WhatsApp: ${whatsapp}`;
+
+            // Encode message for WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/6281910160707?text=${encodedMessage}`;
+
+            // Open WhatsApp
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // Set minimum date for date pickers (today)
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkin').setAttribute('min', today);
+        document.getElementById('checkout').setAttribute('min', today);
+
+        // Update checkout min date when checkin changes
+        document.getElementById('checkin').addEventListener('change', function () {
+            const checkinDate = new Date(this.value);
+            checkinDate.setDate(checkinDate.getDate() + 1);
+            const minCheckout = checkinDate.toISOString().split('T')[0];
+            document.getElementById('checkout').setAttribute('min', minCheckout);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function () {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+
+</html>
